@@ -1,0 +1,10 @@
+data/*.csv
+outputs/
+*.joblib
+*.pkl
+*.pt
+*.pth
+*.npz
+.venv/
+__pycache__/
+.env
