@@ -1,7 +1,8 @@
-"""Complete corrected-dataset model evaluation, with immutable partition evidence.
+"""Train and evaluate five multi-output LCA surrogate models.
 
-Run with .analysis_env Python. Intermediate fits checkpoint by dataset/config hash.
-All previous datasets, models, workbooks and the running website remain unchanged.
+The evaluation uses random and group-disjoint partitions, training-only
+standardisation and per-output metrics. Checkpoints are validated against
+the dataset, model configuration and partition indices before reuse.
 """
 from pathlib import Path
 import hashlib
@@ -103,7 +104,7 @@ def fit(kind,raw,y,outputs,tr,te,split,sha,config_sha):
         pd.DataFrame(history,columns=['Epoch','Training scaled MSE','Test scaled MSE (diagnostic only)']).to_csv(dest/'MLP_loss.csv',index=False)
     else:raise ValueError(kind)
     seconds=time.perf_counter()-start
-    model_id=f'corrected-{kind.lower()}-{split}-{sha[:10]}'
+    model_id=f'ielr-lca-{kind.lower()}-{split}-{sha[:10]}'
     bundle={'format_version':1,'model':model,'state_dict':state,'model_kind':kind,'model_name':NAMES[kind],
             'model_id':model_id,'uses_interactions':kind=='IELR','x_scaler':xs,'y_scaler':ys,
             'input_columns':INPUTS,'feature_columns':FEATURES if kind=='IELR' else INPUTS,'output_columns':outputs,
@@ -180,7 +181,7 @@ def main():
     ranking.insert(0,'Rank',np.arange(1,6))
     best=ranking.Kind.iloc[0]
     print('SELECTED BEST MODEL:',NAMES[best],flush=True)
-    # Ordinary five-fold sensitivity of selected model, reproducing earlier scope.
+    # Shuffled five-fold sensitivity analysis for the selected model.
     for fold,(tr,te) in enumerate(KFold(n_splits=5,shuffle=True,random_state=42).split(raw),1):
         evaluate(f'random_fold_{fold}',tr,te,[best])
     tr70,te70=train_test_split(np.arange(len(df)),test_size=.3,random_state=42)
@@ -203,7 +204,7 @@ def main():
     assert proof['Shared flag'].sum()==0
     proof.to_csv(OUT/'metrics'/'Group_Overlap_Proof.csv',index=False)
     best_bundle=joblib.load(OUT/'models'/'group_holdout'/f'{best}.joblib')
-    best_bundle['selection']={'criterion':'Highest mean GroupKFold R2, then lowest mean NRMSE and NMAE; fixed original hyperparameters',
+    best_bundle['selection']={'criterion':'Highest mean GroupKFold R2, then lowest mean NRMSE and NMAE; fixed hyperparameters',
                               'cv_mean_R2':float(ranking.iloc[0]['Mean R2'])}
     joblib.dump(best_bundle,OUT/'best_model'/'best_model.joblib',compress=3)
     joblib.dump(best_bundle['x_scaler'],OUT/'best_model'/'x_scaler.joblib')
