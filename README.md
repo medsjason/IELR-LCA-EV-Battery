@@ -48,6 +48,8 @@ Create a virtual environment and install the required dependencies:
 
 ```bash
 python -m venv .venv
+# Windows (PowerShell): .\.venv\Scripts\Activate.ps1
+# Linux/macOS: source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
@@ -95,7 +97,7 @@ The implementation includes model configurations, interaction-term construction,
 
 The original software implementation is distributed under the MIT License. See the LICENSE file for details.
 
-The accompanying research dataset is distributed separately under its applicable data licence. Proprietary ecoinvent background inventories are not included in this repository.
+The reference research dataset is separate from this software repository; access and licensing information will be provided with its data record. Proprietary ecoinvent background inventories are not included in this repository.
 
 ## Citation
 
