@@ -8,6 +8,8 @@ The framework integrates life cycle assessment (LCA) with machine learning to pr
 
 ## Research Dataset
 
+Dataset record: [10.5281/zenodo.24728291](https://doi.org/10.5281/zenodo.24728291).
+
 The reference dataset comprises 1,000 manufacturing scenarios with:
 
 - 13 input variables;
@@ -97,11 +99,13 @@ The implementation includes model configurations, interaction-term construction,
 
 The original software implementation is distributed under the MIT License. See the LICENSE file for details.
 
-The reference research dataset is separate from this software repository; access and licensing information will be provided with its data record. Proprietary ecoinvent background inventories are not included in this repository.
+The reference research dataset is separate from this software repository; consult the linked data record for access and licensing information. Proprietary ecoinvent background inventories are not included in this repository.
 
 ## Citation
 
 Please refer to the CITATION.cff file for citation information when using this software in academic research.
+
+Archived software release v1.0.0: [10.5281/zenodo.24729241](https://doi.org/10.5281/zenodo.24729241).
 
 ## Affiliation
 
