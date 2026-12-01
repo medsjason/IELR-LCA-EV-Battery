@@ -1,19 +1,110 @@
 # IELR-LCA-EV-Battery
 
-Research code for contributor-resolved environmental decision support for laser-welded electric vehicle battery modules. The five-model comparison comprises ordinary linear regression, interaction-enhanced linear regression (IELR), random forest, XGBoost and a multilayer perceptron. The 1,000-scenario reference dataset maps 13 inputs to 18 midpoint totals and 198 signed contributor outputs. The four IELR interactions represent material allocation and electricity pathway switching. This is numerical emulation of a fixed LCA mapping, not independent plant validation.
+## Overview
 
-## Reproduce the experiment
+This repository provides the Python implementation of an interaction-enhanced linear regression (IELR) framework for contributor-resolved environmental decision support in laser-welded electric vehicle battery modules.
 
-1. Use Python 3.12 and create a virtual environment. Install the recorded dependencies: `python -m pip install -r requirements.txt`. The version pins are from the archived run; their availability and compatibility have not been reverified. The original PyTorch build was CPU-only.
-2. Obtain the authorised full dataset separately and place it at `data/final_lca_ml_dataset.csv`. Verify SHA-256: `1f930269c94d6ff542d097053f9dbe9e1fab7af138a1fe7b62e1a775e31780c3`.
-3. Run `python train_models.py`. This performs 41 fits across the five models, including random and group-aware evaluation. Outputs are written to `outputs/experiment/`. Training may be computationally intensive. Do not load untrusted model binaries.
-4. Run `python generate_reports.py` for diagnostics and report data after training. The report script runs a local loopback API comparison. Do not deploy an environmental prediction service publicly without appropriate rights.
-5. `verify_saved_results.py` in the data package independently checks archived numerical results without retraining. `verify_experiment.py` in this repository additionally needs generated model checkpoints and the original workbooks placed in `outputs/experiment/`; it is not a standalone clean-install smoke test.
+The framework integrates life cycle assessment (LCA) with machine learning to predict environmental impacts and their associated contributor-level burdens across alternative manufacturing scenarios.
 
-## Licensing and data
+## Research Dataset
 
-MIT applies only to original software for which the authors hold redistribution rights. Third-party packages retain their own licences. No ecoinvent database, fitted weights, or environmental outputs are included in this software repository. Dataset access and licensing are described in the separate deposit. Neither MIT nor a data licence grants rights to proprietary background inventories. Confirm the copyright holder and contributor list before public release.
+The reference dataset comprises 1,000 manufacturing scenarios with:
 
-## Provenance
+- 13 input variables;
+- 18 ReCiPe 2016 midpoint environmental indicators;
+- 198 contributor-resolved environmental outputs;
+- 216 environmental response variables in total.
 
-The implementation is taken from the archived 19 November 2026 experiment. Packaging-only changes rename the entry points, imports and relative paths; the model equations, split definitions and numerical algorithms are unchanged. This package is a repository preparation, not a new training run. DOI and article links should be added when available.
+The IELR framework incorporates four interaction terms representing material allocation and electricity supply pathways.
+
+## Machine Learning Models
+
+Five regression models are implemented and evaluated:
+
+- Linear Regression (LR)
+- Random Forest (RF)
+- Extreme Gradient Boosting (XGBoost)
+- Multilayer Perceptron (MLP)
+- Interaction-Enhanced Linear Regression (IELR)
+
+## Model Evaluation
+
+The evaluation framework includes:
+
+- 80:20 training–testing partition;
+- 70:30 training–testing sensitivity analysis;
+- Five-fold cross-validation;
+- Group-disjoint holdout validation;
+- Five-fold group-aware cross-validation;
+- Output-specific and aggregate performance evaluation.
+
+The framework evaluates numerical agreement with the reference LCA model rather than independent industrial environmental measurements.
+
+## Installation
+
+Python 3.12 is recommended.
+
+Create a virtual environment and install the required dependencies:
+
+```bash
+python -m venv .venv
+python -m pip install -r requirements.txt
+```
+
+## Dataset Preparation
+
+Place the reference dataset in the following directory:
+
+```text
+data/final_lca_ml_dataset.csv
+```
+
+The SHA-256 checksum of the reference dataset is:
+
+```text
+1f930269c94d6ff542d097053f9dbe9e1fab7af138a1fe7b62e1a775e31780c3
+```
+
+## Model Training and Evaluation
+
+Execute the training pipeline:
+
+```bash
+python train_models.py
+```
+
+Generate the evaluation reports and diagnostic results:
+
+```bash
+python generate_reports.py
+```
+
+Training and evaluation outputs are stored in:
+
+```text
+outputs/experiment/
+```
+
+The repository also includes model inference utilities and experiment verification scripts. Full experiment verification requires the corresponding model checkpoints and reference workbooks.
+
+## Reproducibility
+
+The implementation includes model configurations, interaction-term construction, training procedures, validation protocols, performance metrics and reproducibility checks supporting the reported research findings.
+
+## Licence
+
+The original software implementation is distributed under the MIT License. See the LICENSE file for details.
+
+The accompanying research dataset is distributed separately under its applicable data licence. Proprietary ecoinvent background inventories are not included in this repository.
+
+## Citation
+
+Please refer to the CITATION.cff file for citation information when using this software in academic research.
+
+## Affiliation
+
+Pentecost University, Ghana.
+
+## Keywords
+
+Life cycle assessment · Machine learning · Interaction-enhanced linear regression · Electric vehicle batteries · Laser welding · Surrogate modelling · Sustainable manufacturing · Environmental decision support
