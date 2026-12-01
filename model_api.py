@@ -1,4 +1,4 @@
-"""Standalone HTTP API for the corrected-data best-model package."""
+"""Local HTTP interface for predictions from a fitted LCA surrogate model."""
 from pathlib import Path
 import argparse
 import json
