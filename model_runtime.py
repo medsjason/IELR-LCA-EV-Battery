@@ -1,4 +1,4 @@
-"""Portable inference for corrected-data model bundles. No fitting at inference."""
+"""Apply fitted LCA surrogate models to new input scenarios without refitting."""
 from pathlib import Path
 import json
 import numpy as np
