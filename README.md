@@ -1,5 +1,11 @@
 # IELR-LCA-EV-Battery
 
+## Version 2.0.0 — revision software
+
+The complete revision software and reproducibility materials are distributed in [IELR_v2.0.0 (22).zip](./IELR_v2.0.0%20%2822%29.zip). Download and extract the archive, then follow `revision_v2/README.md` and the stage-specific instructions. See [RELEASE_v2.0.0.md](./RELEASE_v2.0.0.md) for integrity checks and verification scope.
+
+The archive contains the physical-configuration-disjoint model comparison, direct and empirical accounting, IELR and CP-IELR, external component benchmarks, fixed-retained-mass scenarios and the verified local application. The original 1,000-scenario dataset is unchanged. The root-level scripts and original manifest below document the earlier v1.0.0 implementation; use the extracted v2 archive to reproduce the revised manuscript. The new version-specific Zenodo DOI is assigned after the GitHub release is published.
+
 ## Overview
 
 This repository provides the Python implementation of an interaction-enhanced linear regression (IELR) framework for contributor-resolved environmental decision support in laser-welded electric vehicle battery modules.
