@@ -21,4 +21,4 @@ The packaged release was checked against the original dataset and archived predi
 
 ## Release gate
 
-Before tagging v2.0.0, ensure the complete `revision_v2/` directory has been uploaded and the manifest is present. The archive is not published merely by committing this manifest. The version DOI will be assigned by Zenodo after publication of the complete release.
+Before tagging v2.0.0, ensure either the complete `revision_v2/` directory or the intact `IELR_v2.0.0.zip` archive has been committed to this branch. The compressed archive is a supported distribution format; it contains the entire `revision_v2/` directory, including the file-level SHA-256 manifest. If using the ZIP distribution, download and extract it before following the enclosed reproducibility instructions. Verify the archive SHA-256 above before publishing. The archive is not published merely by committing this manifest. The version DOI will be assigned by Zenodo after publication of the complete release.
